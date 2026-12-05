@@ -17,3 +17,7 @@ export function getOccupancyLabel(percent: number): string {
   if (percent <= 80) return "Busy";
   return "Almost full";
 }
+
+export function hasOpenSlot(space: StudySpace): boolean {
+  return space.slots.some((slot) => !space.bookedSlots.includes(slot));
+}

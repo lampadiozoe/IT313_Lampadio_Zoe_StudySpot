@@ -19,7 +19,12 @@ type Props = {
   onLogout: () => void;
 };
 
-export default function MainTabs({ bookings, onLogout }: Props) {
+export default function MainTabs({
+  favorites,
+  bookings,
+  onToggleFavorite,
+  onLogout,
+}: Props) {
   return (
     <Tab.Navigator
       screenOptions={{
@@ -38,7 +43,13 @@ export default function MainTabs({ bookings, onLogout }: Props) {
           ),
         }}
       >
-        {(props) => <ExploreScreen {...props} />}
+        {(props) => (
+          <ExploreScreen
+            {...props}
+            favorites={favorites}
+            onToggleFavorite={onToggleFavorite}
+          />
+        )}
       </Tab.Screen>
 
       <Tab.Screen

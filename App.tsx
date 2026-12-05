@@ -66,11 +66,15 @@ export default function App() {
                 />
               )}
             </Stack.Screen>
-            <Stack.Screen
-              name="SpaceDetails"
-              component={SpaceDetailsScreen}
-              options={{ title: "Space Details" }}
-            />
+           <Stack.Screen name="SpaceDetails" options={{ title: "Space Details" }}>
+  {(props) => (
+    <SpaceDetailsScreen
+      {...props}
+      favorites={favorites}
+      onToggleFavorite={toggleFavorite}
+    />
+  )}
+</Stack.Screen>
             <Stack.Screen
               name="Booking"
               component={BookingScreen}
