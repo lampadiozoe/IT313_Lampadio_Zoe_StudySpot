@@ -20,9 +20,11 @@ type Props = {
 };
 
 export default function MainTabs({
+  user,
   favorites,
   bookings,
   onToggleFavorite,
+  onCancelBooking,
   onLogout,
 }: Props) {
   return (
@@ -63,7 +65,13 @@ export default function MainTabs({
           ),
         }}
       >
-        {(props) => <BookingsScreen {...props} />}
+        {(props) => (
+          <BookingsScreen
+            {...props}
+            bookings={bookings}
+            onCancelBooking={onCancelBooking}
+          />
+        )}
       </Tab.Screen>
 
       <Tab.Screen
@@ -74,7 +82,15 @@ export default function MainTabs({
           ),
         }}
       >
-        {(props) => <ProfileScreen {...props} onLogout={onLogout} />}
+        {(props) => (
+          <ProfileScreen
+            {...props}
+            user={user}
+            favorites={favorites}
+            bookings={bookings}
+            onLogout={onLogout}
+          />
+        )}
       </Tab.Screen>
     </Tab.Navigator>
   );
