@@ -28,6 +28,7 @@ export default function MainTabs({ bookings, onLogout }: Props) {
         name="Explore"
         options={{
           title: "Explore Spaces",
+          tabBarLabel: "Explore",
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="search" color={color} size={size} />
           ),
@@ -40,6 +41,7 @@ export default function MainTabs({ bookings, onLogout }: Props) {
         name="Bookings"
         options={{
           title: "My Bookings",
+          tabBarLabel: "Bookings",
           tabBarBadge: bookings.length > 0 ? bookings.length : undefined,
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="calendar" color={color} size={size} />
