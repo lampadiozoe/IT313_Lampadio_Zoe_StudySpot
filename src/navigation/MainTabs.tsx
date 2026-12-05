@@ -2,7 +2,7 @@ import React from "react";
 import { createBottomTabNavigator } from "@react-navigation/bottom-tabs";
 import { Ionicons } from "@expo/vector-icons";
 import { TabParamList } from "./types";
-import { Booking } from "../types";
+import { Booking, User } from "../types";
 import { NAVY } from "../utils/occupancy";
 import ExploreScreen from "../screens/ExploreScreen";
 import BookingsScreen from "../screens/BookingsScreen";
@@ -11,7 +11,11 @@ import ProfileScreen from "../screens/ProfileScreen";
 const Tab = createBottomTabNavigator<TabParamList>();
 
 type Props = {
+  user: User;
+  favorites: string[];
   bookings: Booking[];
+  onToggleFavorite: (spaceId: string) => void;
+  onCancelBooking: (bookingId: string) => void;
   onLogout: () => void;
 };
 

@@ -14,7 +14,30 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null);
-  const [bookings] = useState<Booking[]>([]);
+  const [favorites, setFavorites] = useState<string[]>([]);
+  const [bookings, setBookings] = useState<Booking[]>([]);
+
+  const toggleFavorite = (spaceId: string) => {
+    setFavorites((current) =>
+      current.includes(spaceId)
+        ? current.filter((id) => id !== spaceId)
+        : [...current, spaceId]
+    );
+  };
+
+  const addBooking = (booking: Booking) => {
+    setBookings((current) => [...current, booking]);
+  };
+
+  const cancelBooking = (bookingId: string) => {
+    setBookings((current) => current.filter((b) => b.id !== bookingId));
+  };
+
+  const logout = () => {
+    setUser(null);
+    setFavorites([]);
+    setBookings([]);
+  };
 
   return (
     <NavigationContainer>
@@ -33,7 +56,14 @@ export default function App() {
           <>
             <Stack.Screen name="Main" options={{ headerShown: false }}>
               {() => (
-                <MainTabs bookings={bookings} onLogout={() => setUser(null)} />
+                <MainTabs
+                  user={user}
+                  favorites={favorites}
+                  bookings={bookings}
+                  onToggleFavorite={toggleFavorite}
+                  onCancelBooking={cancelBooking}
+                  onLogout={logout}
+                />
               )}
             </Stack.Screen>
             <Stack.Screen
